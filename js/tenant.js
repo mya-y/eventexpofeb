@@ -2,7 +2,7 @@
 const $ = s => document.querySelector(s);
 $("#form").addEventListener("submit", async e => {
   e.preventDefault(); const f = e.target, b = f.querySelector("button"), g = $("#galat");
-  const d = Object.fromEntries(new FormData(f)); d.action = "tenant"; d.catatan2 = d.catatan; d.catatan = d.website;
+  const d = Object.fromEntries(new FormData(f)); d.action = "tenant"; d.catatan = d.website; // "catatan" di server = kolom jebakan bot
   const fail = !d.usaha.trim() || !d.pemilik.trim() ? "Isi nama usaha dan nama pemilik."
     : !/^(\+62|62|0)8\d{8,11}$/.test(d.wa.replace(/[\s-]/g, "")) ? "Nomor WhatsApp harus diawali 08 atau +62 (10 sampai 13 digit)."
     : !d.produk ? "Pilih jenis produk." : "";
