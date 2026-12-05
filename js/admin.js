@@ -116,6 +116,7 @@ async function muat() {
     $("#login").hidden = true;
     $("#dash").hidden = false;
     render();
+    muatEkstra();
   } catch (err) {
     console.error(err);
     sessionStorage.removeItem("tk");
@@ -213,5 +214,19 @@ $("#csv").addEventListener("click", () => {
   a.download = "pendaftar.csv";
   a.click();
 });
+/* ---------- Kehadiran (QR) dan tenant UMKM ---------- */
+async function muatEkstra() {
+  try {
+    const j = await api({ action: "ekstra" });
+    if (!j.ok) return;
+    const hariIni = new Date().toLocaleDateString("sv-SE"); // yyyy-MM-dd
+    const hr = j.hadir.filter((r) => r[1] === hariIni);
+    const p = hr.filter((r) => r[2] === "Peserta").length;
+    $("#hdStat").innerHTML = `<b>${hr.length}</b> hadir (${p} peserta, ${hr.length - p} pengunjung). Total semua hari: ${j.hadir.length}`;
+    $("#hdList").innerHTML = hr.slice(0, 15).map((r) => `<p class="hint" style="margin:2px 0">${esc(r[0])} · <b>${esc(r[3])}</b> · ${esc(r[2])} · ${esc(r[4])}</p>`).join("") || "<p class='hint'>Belum ada yang absen hari ini.</p>";
+    $("#tnList").innerHTML = j.tenant.map((r) => `<p style="margin:6px 0"><b>${esc(r[1])}</b> · ${esc(r[2])} · ${esc(r[4])}<br><a href="https://wa.me/${wa(r[3])}" target="_blank" rel="noopener">WA ${esc(r[3])}</a></p>`).join("") || "<p class='hint'>Belum ada tenant mendaftar.</p>";
+  } catch (x) { console.error(x); }
+}
+setInterval(() => { if (!$("#dash").hidden) muatEkstra(); }, 10000);
 if (sessionStorage.getItem("tk")) muat();
 window.adminSiap = true;

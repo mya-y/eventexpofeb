@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12145a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/halaman.css"><meta name="robots" content="noindex"><title>Buat QR banner | Digitek Expo</title></head>
+<body>
+<header class="bar"><a class="brand" href="index.html"><img src="assets/logo_umsr.png" alt="Logo UMS Rappang" width="36" height="36"><span>FEB UMS RAPPANG</span></a><a class="btn btn-sm btn-out" href="index.html">Beranda</a></header>
+<main>
+<section class="hero mini"><div class="wrap narrow">
+  <p class="kicker">Untuk panitia</p>
+  <h1><span>QR banner pintu masuk</span></h1>
+</div></section>
+<section class="blok kuning pg"><div class="wrap narrow">
+ <form onsubmit="return false">
+  <label>Alamat yang dibuka saat QR dipindai<input id="url"></label>
+  <div class="kartu" id="qrBox"><div id="qr"></div></div>
+  <button class="btn" id="unduh" type="button">Unduh PNG</button>
+  <p class="hint noprint">Pakai alamat GitHub Pages yang sudah terbit. Cetak ke banner 70x90 cm dan uji pindai dari jarak 1 sampai 2 meter sebelum dicetak massal.</p>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Panitia Milad Expo, Fakultas Ekonomi dan Bisnis, Universitas Muhammadiyah Sidenreng Rappang</div></footer>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script><script src="js/qr.js"></script>
+</body></html>

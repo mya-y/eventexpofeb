@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12145a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/halaman.css"><title>Kontak panitia | Digitek Expo</title></head>
+<body>
+<header class="bar"><a class="brand" href="index.html"><img src="assets/logo_umsr.png" alt="Logo UMS Rappang" width="36" height="36"><span>FEB UMS RAPPANG</span></a><a class="btn btn-sm btn-out" href="index.html">Beranda</a></header>
+<main>
+<section class="hero mini"><div class="wrap">
+  <p class="kicker">Narahubung</p>
+  <h1><span>Hubungi panitia</span></h1>
+  <p class="lead">Pertanyaan soal lomba, pendaftaran, atau tenant UMKM? Chat langsung lewat WhatsApp.</p>
+</div></section>
+<section class="blok"><div class="wrap"><div class="prodi" id="daftar"></div></div></section>
+</main>
+<footer><div class="wrap">© 2026 Panitia Milad Expo, Fakultas Ekonomi dan Bisnis, Universitas Muhammadiyah Sidenreng Rappang</div></footer>
+<script src="js/config.js"></script>
+<script>
+document.getElementById("daftar").innerHTML = CONFIG.kontak.map(function (k) {
+  return '<article><h3>' + k.nama + '</h3><a class="btn btn-out" target="_blank" rel="noopener" href="https://wa.me/' + k.wa + '">Chat WhatsApp</a></article>';
+}).join("");
+</script></body></html>

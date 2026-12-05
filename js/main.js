@@ -25,7 +25,7 @@ $("#listLomba").innerHTML = C.lomba
   .join("");
 $("#listProdi").innerHTML = C.prodi.map((p) => `<article><h3>${p.nama}</h3><p>${p.isi}</p></article>`).join("");
 $("#listRundown").innerHTML = C.rundown.map((r) => `<article><h3>${r[0]}</h3><p>${r[1]}</p></article>`).join("");
-$("#listKontak").innerHTML = C.kontak
+if ($("#listKontak")) $("#listKontak").innerHTML = C.kontak
   .map(
     (k) =>
       `<li><strong>${k.nama}</strong><a class="btn btn-sm" href="https://wa.me/${k.wa}" target="_blank" rel="noopener">Chat WhatsApp</a></li>`,

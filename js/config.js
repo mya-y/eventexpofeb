@@ -2,44 +2,40 @@
 const CONFIG = {
  
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbxPeBz1Qds4I9U9M3tZGdp0CX2nmZ4wp3R_RpA0hEse_jfKrruQV1Mr-animySSqOc3/exec",
-  demoPassword: "admin123",
   namaHima: "FEB UMS RAPPANG",
-  tanggalAcara: "2027-01-12T08:00:00+08:00",
-  tutupDaftar: "2027-01-05T23:59:00+08:00",
+  tanggalAcara: "2027-01-07T08:00:00+08:00",
+  tutupDaftar: "2027-01-06T23:59:00+08:00",
   // tim: null = lomba individu | { min, max } = lomba tim (jumlah anggota termasuk ketua)
   lomba: [
     {
-      nama: "Cerdas Cermat Ekonomi",
+      nama: "Digital Poster Competition",
       tim: { min: 3, max: 3 },
-      info: "penyisihan tertulis dan final lisan",
+      info: "Poster digital salah satu tenant/produk yang ditentukan panitia",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
     {
-      nama: "Business Plan Pelajar",
+      nama: "Digital Content Creation Competition",
       tim: { min: 2, max: 3 },
-      info: "presentasi ide usaha 7 menit",
+      info: "1 video pendek vertikal format reels/tiktik",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
     {
-      nama: "Konten Kreatif Promosi Produk",
-      tim: null,
-      info: "video pendek maks. 60 detik",
+      nama: "Digital Business Idea Competition",
+      tim: { min: 2, max: 3 },
+      info: "Dokumen ringkas/pitch deck ide bisnis berbasis teknologi atau kanal digital",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
-    { nama: "Desain Poster Digital", tim: null, info: "tema kewirausahaan muda", hadiah: "Juara 1–3 + sertifikat fisik" },
   ],
   prodi: [
     { nama: "S1 Bisnis Digital", isi: "Mini toko online, coba buat landing page, dan demo analitik media sosial." },
-    { nama: "S1 Kewirausahaan", isi: "Bazar mini produk lokal, kelas pitching 5 menit, dan konsultasi ide usaha." },
-    { nama: "S1 Hukum Bisnis", isi: "Simulasi sengketa kontrak, tanya jawab legalitas usaha, dan info karier hukum." },
+    { nama: "HIMABISDIG", isi: "Bazar mini produk lokal, kelas pitching 5 menit, dan konsultasi ide usaha." },
+    { nama: "GEN TDA", isi: "Simulasi sengketa kontrak, tanya jawab legalitas usaha, dan info karier hukum." },
   ],
   rundown: [
-    ["08.00", "Registrasi ulang dan pembukaan stan expo"],
-    ["09.00", "Pembukaan dan sambutan Expo UMKM"],
-    ["09.30", "Babak penyisihan lomba"],
-    ["12.00", "Ishoma dan kunjungan stan prodi"],
-    ["13.30", "Final lomba dan talkshow alumni"],
-    ["15.30", "Pengumuman juara dan penutupan"],
+    ["KAMIS", "Pembukaan acara, sambutan dan lomba expo"],
+    ["JUM'AT", "Lomba selanjutnya dan penampilan lomba video"],
+    ["SABTU", "Pengumuman juara dan penutupan acara expo di rangkaikan MILAD HIMABISDIG"],
+    
   ],
   faq: [
     [
@@ -61,8 +57,9 @@ const CONFIG = {
     ],
   ],
   kontak: [
-    { nama: "Andi Nurfadillah (Ketua Panitia)", wa: "6281234567801" },
-    { nama: "Muh. Rizky (Sekretaris)", wa: "6281234567802" },
+    { nama: "MUH. RIZAL (Ketua Panitia)", wa: "628524071754" },
+    { nama: "Nurul Ramadhani (Sekretaris 1)", wa: "6282312723502" },
+    { nama: "Amaliah Ramadhani (Sekretaris 2)", wa: "6285295398482" },
   ],
   kolom: ["ID", "Waktu", "Lomba", "Sekolah", "Nama peserta", "Kelas", "Anggota tim", "WhatsApp peserta", "Pembina", "WhatsApp pembina", "Dikonfirmasi"],
   sampel: [
@@ -90,7 +87,7 @@ const CONFIG = {
     ],
     [
       "11/11/2026 13.05",
-      "Konten Kreatif Promosi Produk",
+      "Digital Content Creation Competition",
       "SMA Muhammadiyah Rappang",
       "Salsabila",
       "X",

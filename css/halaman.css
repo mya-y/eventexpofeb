@@ -1,0 +1,45 @@
+/* halaman.css: tambahan untuk hadir.html, tenant.html, kontak.html, qr.html.
+   Dimuat SETELAH style.css, jadi warna, navbar, tombol, form, dan kartu memakai gaya utama yang sama. */
+.hp{position:absolute;left:-9999px}
+
+/* Hero versi ringkas (tinggi lebih pendek dari beranda) */
+.hero.mini{padding:112px 0 40px}
+.hero.mini h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.02em}
+.hero.mini .kicker{margin-bottom:12px}
+.hero.mini .lead{margin:12px 0 0;font-size:17px}
+.blok.pg{padding:56px 0 84px}
+
+/* Kartu pilihan besar: naik dan miring saat disorot, menekan masuk saat ditekan */
+.pilih{display:grid;gap:22px}
+@media (min-width:760px){.pilih{grid-template-columns:1fr 1fr}}
+.pilih-kartu{display:block;width:100%;padding:28px;text-align:left;font:inherit;color:var(--ink);
+  background:var(--gold);border:2px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);
+  cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),box-shadow .25s}
+.pilih-kartu+.pilih-kartu{background:var(--mint)}
+.pilih-kartu b{display:block;margin-bottom:6px;font:800 clamp(26px,6vw,34px)/1.05 "Bricolage Grotesque",system-ui,sans-serif;color:var(--navy)}
+.pilih-kartu span{font-size:15px;font-weight:500}
+.pilih-kartu:hover{transform:translateY(-8px) rotate(-1deg);box-shadow:10px 14px 0 var(--ink)}
+.pilih-kartu+.pilih-kartu:hover{transform:translateY(-8px) rotate(1deg)}
+.pilih-kartu:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+
+/* Layar sukses */
+.ok{display:grid;justify-items:center;gap:10px;padding:40px 24px;text-align:center;background:var(--mint);
+  border:2px solid var(--ink);border-radius:28px;box-shadow:8px 8px 0 var(--ink);animation:muncul .45s cubic-bezier(.2,.8,.2,1) both}
+.ok h2{margin:0;font-size:clamp(26px,6vw,36px);color:var(--navy)}
+.ok .ce{display:grid;place-items:center;width:84px;height:84px;font-size:46px;line-height:1;color:var(--ink);
+  background:var(--gold);border:2px solid var(--ink);border-radius:50%;box-shadow:var(--sh);transform:rotate(-8deg)}
+@keyframes muncul{from{opacity:0;transform:translateY(24px) scale(.96)}}
+
+/* Form di halaman ini */
+.pg form h2{margin:0 0 2px;font-size:28px;color:var(--navy)}
+.pg form .btn{width:100%;padding:16px 24px;font-size:18px;text-align:center}
+.pg label .hint{font-weight:400}
+
+/* QR */
+#qrBox{place-items:center}
+#qr{display:flex;justify-content:center}
+#qr img,#qr canvas{max-width:100%;height:auto;border-radius:12px}
+
+@media (max-width:700px){.hero.mini{padding:96px 0 28px}.blok.pg{padding:36px 0 60px}}
+@media (hover:none){.pilih-kartu:hover,.pilih-kartu+.pilih-kartu:hover{transform:none;box-shadow:6px 6px 0 var(--ink)}}
+@media print{.bar,.hero,footer,.noprint{display:none!important}body{background:#fff}}

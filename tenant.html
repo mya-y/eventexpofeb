@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12145a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/halaman.css"><title>Daftar Tenant UMKM | Digitek Expo</title></head>
+<body>
+<header class="bar"><a class="brand" href="index.html"><img src="assets/logo_umsr.png" alt="Logo UMS Rappang" width="36" height="36"><span>FEB UMS RAPPANG</span></a><a class="btn btn-sm btn-out" href="index.html">Beranda</a></header>
+<main>
+<section class="hero mini"><div class="wrap narrow">
+  <p class="kicker">Expo UMKM</p>
+  <h1><span>Jadi tenant Expo UMKM</span></h1>
+  <p class="lead">Pamerkan produkmu di depan pelajar dan masyarakat. Panitia menghubungi lewat WhatsApp.</p>
+</div></section>
+
+<section class="blok kuning pg"><div class="wrap narrow">
+ <form id="form" novalidate>
+  <div class="dua">
+   <label>Nama usaha<input name="usaha" required></label>
+   <label>Nama pemilik<input name="pemilik" required autocomplete="name"></label>
+  </div>
+  <div class="dua">
+   <label>Nomor WhatsApp<input name="wa" type="tel" inputmode="tel" required placeholder="08xxxxxxxxxx" autocomplete="tel"></label>
+   <label>Jenis produk<select name="produk" required><option value="">Pilih jenis</option><option>Makanan dan minuman</option><option>Fashion</option><option>Kerajinan</option><option>Jasa</option><option>Produk digital</option><option>Lainnya</option></select></label>
+  </div>
+  <label>Instagram atau lokasi usaha <span class="hint">(opsional)</span><input name="ig"></label>
+  <label>Kebutuhan stan <span class="hint">(opsional)</span><textarea name="catatan" rows="2" placeholder="Contoh: butuh listrik, 1 meja"></textarea></label>
+  <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <p class="galat" id="galat" role="alert" hidden></p>
+  <button class="btn" type="submit">Kirim pendaftaran tenant</button>
+ </form>
+ <div class="ok" id="ok" hidden aria-live="polite"><div class="ce" aria-hidden="true">&#10003;</div>
+  <h2>Pendaftaran terkirim</h2><p>Tunggu konfirmasi dari panitia lewat WhatsApp.</p><a class="btn btn-out" href="index.html">Kembali ke beranda</a></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Panitia Milad Expo, Fakultas Ekonomi dan Bisnis, Universitas Muhammadiyah Sidenreng Rappang</div></footer>
+<script src="js/config.js"></script><script src="js/tenant.js"></script>
+</body></html>

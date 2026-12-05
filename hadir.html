@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#12145a">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/halaman.css"><meta name="robots" content="noindex"><title>Daftar hadir | Digitek Expo</title></head>
+<body>
+<header class="bar"><a class="brand" href="index.html"><img src="assets/logo_umsr.png" alt="Logo UMS Rappang" width="36" height="36"><span>FEB UMS RAPPANG</span></a><a class="btn btn-sm btn-out" href="index.html">Beranda</a></header>
+<main>
+<section class="hero mini"><div class="wrap narrow">
+  <p class="kicker">Daftar hadir</p>
+  <h1><span>Selamat datang</span></h1>
+</div></section>
+
+<section class="blok kuning pg"><div class="wrap narrow">
+ <div id="pilih"><p class="sub">Anda masuk sebagai siapa?</p>
+  <div class="pilih">
+   <button class="pilih-kartu" type="button" data-pilih="fPeserta"><b>Peserta lomba</b><span>Cukup isi nomor WhatsApp yang didaftarkan.</span></button>
+   <button class="pilih-kartu" type="button" data-pilih="fUmum"><b>Pengunjung</b><span>Masyarakat umum, penonton, tamu. Hanya 3 isian.</span></button>
+  </div></div>
+
+ <form id="fPeserta" hidden novalidate><h2>Absen peserta</h2>
+  <label>Nomor WhatsApp saat mendaftar<input name="wa" type="tel" inputmode="tel" required placeholder="08xxxxxxxxxx" autocomplete="tel"></label>
+  <input class="hp" name="catatan" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Masuk</button></form>
+
+ <form id="fUmum" hidden><h2>Data pengunjung</h2>
+  <label>Nama<input name="nama" required autocomplete="name"></label>
+  <label>Asal (kota atau sekolah/instansi)<input name="asal" required></label>
+  <label>Pekerjaan<input name="pekerjaan" list="kerja" required placeholder="Pilih atau ketik"><datalist id="kerja"><option>Pelajar</option><option>Mahasiswa</option><option>Guru/Dosen</option><option>Pelaku UMKM</option><option>Karyawan</option><option>Wiraswasta</option></datalist></label>
+  <input class="hp" name="catatan" tabindex="-1" autocomplete="off" aria-hidden="true">
+  <button class="btn" type="submit">Masuk</button></form>
+
+ <p class="galat" id="galat" role="alert" hidden></p>
+ <div class="ok" id="ok" hidden aria-live="polite"><div class="ce" aria-hidden="true">&#10003;</div>
+  <h2 id="okNama"></h2><p id="okTeks">Kehadiran tercatat. Silakan masuk.</p></div>
+</div></section>
+</main>
+<footer><div class="wrap">© 2026 Panitia Milad Expo, Fakultas Ekonomi dan Bisnis, Universitas Muhammadiyah Sidenreng Rappang</div></footer>
+<script src="js/config.js"></script><script src="js/hadir.js"></script>
+</body></html>
