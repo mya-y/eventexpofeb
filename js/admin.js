@@ -229,4 +229,40 @@ async function muatEkstra() {
 }
 setInterval(() => { if (!$("#dash").hidden) muatEkstra(); }, 10000);
 if (sessionStorage.getItem("tk")) muat();
+/* ---------- QR absen untuk banner ---------- */
+let qrObj = null;
+function buatQr() {
+  const u = $("#qrUrl").value.trim(), box = $("#qrGbr");
+  box.innerHTML = ""; qrObj = null;
+  if (!u) return;
+  if (typeof QRCode === "undefined") { box.textContent = "Pustaka QR gagal dimuat. Periksa internet lalu muat ulang halaman."; return; }
+  qrObj = new QRCode(box, { text: u, width: 2048, height: 2048, correctLevel: QRCode.CorrectLevel.H }); // level H: tetap terbaca walau banner kotor atau terlipat
+  box.querySelectorAll("canvas,img").forEach((e) => { e.style.maxWidth = "360px"; e.style.height = "auto"; });
+  $("#qrBuka").href = u;
+}
+const unduhFile = (href, nama) => { const a = document.createElement("a"); a.href = href; a.download = nama; a.click(); };
+$("#qrUrl").value = new URL("hadir.html", location.href).href;
+$("#qrUrl").addEventListener("input", buatQr);
+$("#qrPng").addEventListener("click", () => {
+  const c = $("#qrGbr canvas");
+  if (c) unduhFile(c.toDataURL("image/png"), "qr-absen-digitek-expo.png"); else toast("QR belum siap.");
+});
+$("#qrSvg").addEventListener("click", () => {
+  if (!qrObj) return toast("QR belum siap.");
+  const m = qrObj._oQRCode, n = m.getModuleCount(); // SVG = vektor, tajam di ukuran berapa pun
+  let d = "";
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (m.isDark(r, c)) d += `M${c + 4} ${r + 4}h1v1h-1z`;
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${n + 8} ${n + 8}" shape-rendering="crispEdges"><rect width="100%" height="100%" fill="#fff"/><path d="${d}" fill="#000"/></svg>`;
+  unduhFile(URL.createObjectURL(new Blob([svg], { type: "image/svg+xml" })), "qr-absen-digitek-expo.svg");
+});
+buatQr();
+const bukaQr = (buka) => {
+  if (buka) buatQr();
+  $("#qrView").hidden = !buka;
+  document.body.style.overflow = buka ? "hidden" : "";
+  if (buka) $("#qrTutup").focus();
+};
+$("#qrTampil").addEventListener("click", () => bukaQr(true));
+$("#qrTutup").addEventListener("click", () => bukaQr(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("#qrView").hidden) bukaQr(false); });
 window.adminSiap = true;
