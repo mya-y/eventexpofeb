@@ -85,7 +85,11 @@
           <label><span id="lblNama">Nama lengkap peserta</span><input name="nama" required autocomplete="name"></label>
           <label>Kelas<select name="kelas" required><option value="">Pilih kelas</option><option>X</option><option>XI</option><option>XII</option></select></label>
         </div>
-        <label>Asal sekolah<input name="sekolah" required autocomplete="organization"></label>
+        <div class="dua">
+          <label>Asal daerah<select name="daerah" id="selDaerah" required></select></label>
+          <label>Asal sekolah<select name="sekolahPilih" id="selSekolah" required disabled><option value="">Pilih daerah dulu</option></select></label>
+        </div>
+        <label id="boxSekolahLain" hidden>Nama sekolah<input name="sekolahLain" autocomplete="organization"></label>
         <label>Nomor WhatsApp peserta<input name="wa" type="tel" required inputmode="tel" placeholder="08xxxxxxxxxx"></label>
         <div id="boxTim" hidden>
           <label>Anggota tim <span class="hint" id="hintTim"></span><textarea name="anggota" rows="2" placeholder="Contoh: Dinda, Fajar"></textarea></label>
@@ -114,6 +118,7 @@
 <footer><div class="wrap"><a href="kontak.html">Kontak panitia</a> · © 2026 Panitia Milad Expo, Fakultas Ekonomi dan Bisnis, Universitas Muhammadiyah Sidenreng Rappang</div></footer>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="js/config.js"></script>
+<script src="js/daerah.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>

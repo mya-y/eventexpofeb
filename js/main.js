@@ -52,6 +52,25 @@ $("#listLomba").addEventListener("click", (e) => {
 });
 gantiLomba();
 
+// Asal daerah dan sekolah: pilihan bertingkat
+const SEKOLAH_LAIN = "__lain";
+const ubahSekolah = () => {
+  const lain = $("#selSekolah").value === SEKOLAH_LAIN;
+  $("#boxSekolahLain").hidden = !lain;
+  $("[name=sekolahLain]").required = lain;
+};
+const ubahDaerah = () => {
+  const d = $("#selDaerah").value, s = $("#selSekolah");
+  s.innerHTML = d
+    ? '<option value="">Pilih sekolah</option>' + (C.daerah[d] || []).map((x) => `<option>${x}</option>`).join("") + `<option value="${SEKOLAH_LAIN}">Sekolah lainnya (ketik sendiri)</option>`
+    : '<option value="">Pilih daerah dulu</option>';
+  s.disabled = !d;
+  ubahSekolah();
+};
+$("#selDaerah").innerHTML = '<option value="">Pilih asal daerah</option>' + Object.keys(C.daerah).map((k) => `<option>${k}</option>`).join("");
+$("#selDaerah").addEventListener("change", ubahDaerah);
+$("#selSekolah").addEventListener("change", ubahSekolah);
+
 const tick = () => {
   const s = Math.max(0, new Date(C.tanggalAcara) - new Date());
   const p = (n) => String(n).padStart(2, "0");
@@ -109,6 +128,8 @@ $("#form").addEventListener("submit", async (e) => {
   try {
     const data = Object.fromEntries(new FormData(f));
     data.action = "daftar";
+    data.kabupaten = data.daerah;
+    data.sekolah = (data.sekolahPilih === SEKOLAH_LAIN ? data.sekolahLain : data.sekolahPilih || "").trim();
     if (!t) data.anggota = "";
     if (C.demo) {
       const db = C.demoDb();
@@ -121,6 +142,7 @@ $("#form").addEventListener("submit", async (e) => {
     }
     f.reset();
     gantiLomba();
+    ubahDaerah();
     toast(
       C.demo
         ? "Terkirim (mode demo). Lihat di panel panitia."

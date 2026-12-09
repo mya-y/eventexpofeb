@@ -208,7 +208,7 @@ $("#tbody").addEventListener("click", async (e) => {
 });
 $("#csv").addEventListener("click", () => {
   const q = (c) => `"${String(c).replace(/"/g, '""')}"`;
-  const txt = [CONFIG.kolom, ...tersaring()].map((r) => r.slice(1).map(q).join(",")).join("\n");
+  const txt = [CONFIG.kolom, ...tersaring()].map((r) => r.slice(1, 11).map(q).join(",")).join("\n");
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob(["\ufeff" + txt], { type: "text/csv" }));
   a.download = "pendaftar.csv";

@@ -1,7 +1,7 @@
 // Semua isi acara diubah di sini. Tidak perlu menyentuh HTML.
 const CONFIG = {
  
-  appsScriptUrl: "https://script.google.com/macros/s/AKfycbxPeBz1Qds4I9U9M3tZGdp0CX2nmZ4wp3R_RpA0hEse_jfKrruQV1Mr-animySSqOc3/exec",
+  appsScriptUrl: "https://script.google.com/macros/s/AKfycbzqlr0Yn-1sxVzLIeGSMh370cRMhqADIyJ1WEiIrz9g_XGvfIdPNjLJitg867RfyyUnyg/exec",
   namaHima: "FEB UMS RAPPANG",
   tanggalAcara: "2027-01-07T08:00:00+08:00",
   tutupDaftar: "2027-01-06T23:59:00+08:00",

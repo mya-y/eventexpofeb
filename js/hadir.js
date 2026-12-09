@@ -7,9 +7,10 @@ const kirim = d => CONFIG.demo ? Promise.resolve({ok: true, nama: d.nama || "Pes
   : fetch(CONFIG.appsScriptUrl, {method: "POST", body: JSON.stringify(d), keepalive: true}).then(r => r.json());
 const antre = () => JSON.parse(localStorage.getItem("antre_hadir") || "[]");
 const simpan = a => localStorage.setItem("antre_hadir", JSON.stringify(a));
-const selesai = (nama, ulang) => {
-  galat(""); $("#okNama").textContent = "Selamat datang, " + nama;
-  $("#okTeks").textContent = ulang ? "Kehadiranmu hari ini sudah tercatat. Silakan masuk." : "Kehadiran tercatat. Silakan masuk.";
+const selesai = (nama, ulang, info) => {
+  galat(""); $("#keUmum").hidden = true; $("#okNama").textContent = "Selamat datang, " + nama;
+  const ket = info ? "Anda terdaftar sebagai peserta " + info.lomba + " dari " + info.sekolah + ". " : "";
+  $("#okTeks").textContent = ket + (ulang ? "Kehadiranmu hari ini sudah tercatat. Silakan masuk." : "Kehadiran tercatat. Silakan masuk.");
   layar("ok");
 };
 
@@ -21,14 +22,15 @@ document.querySelectorAll("[data-pilih]").forEach(b => b.onclick = () => {
 
 $("#fPeserta").onsubmit = async e => {
   e.preventDefault(); const f = e.target, b = e.submitter;
-  if (f.wa.value.replace(/\D/g, "").length < 9) return galat("Nomor WhatsApp belum benar.");
+  if (f.cari.value.trim().length < 3) return galat("Isi nomor WhatsApp atau nama lengkap Anda.");
   b.disabled = true; b.textContent = "Memeriksa…"; galat("");
   try {
-    const j = await kirim({action: "hadir", tipe: "peserta", wa: f.wa.value, catatan: f.catatan.value});
+    const j = await kirim({action: "hadir", tipe: "peserta", cari: f.cari.value, catatan: f.catatan.value});
     if (!j.ok) throw new Error(j.error || "Gagal mencatat.");
-    selesai(j.nama, j.ulang);
+    selesai(j.nama, j.ulang, j);
   } catch (x) {
     galat(x.message === "Failed to fetch" ? "Koneksi bermasalah. Coba lagi." : x.message);
+    $("#keUmum").hidden = !/tidak ditemukan/.test(x.message);
     b.disabled = false; b.textContent = "Masuk";
   }
 };
@@ -39,3 +41,5 @@ $("#fUmum").onsubmit = e => {
   selesai(d.nama);
   kirim(d).catch(() => simpan([...antre(), d]));
 };
+
+$("#keUmum").onclick = () => { layar("fUmum"); $("#fUmum").querySelector("input").focus(); $("#keUmum").hidden = true; galat(""); };

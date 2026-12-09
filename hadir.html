@@ -19,7 +19,7 @@
   </div></div>
 
  <form id="fPeserta" hidden novalidate><h2>Absen peserta</h2>
-  <label>Nomor WhatsApp saat mendaftar<input name="wa" type="tel" inputmode="tel" required placeholder="08xxxxxxxxxx" autocomplete="tel"></label>
+  <label>Nomor WhatsApp atau nama lengkap<input name="cari" required placeholder="08xxxxxxxxxx atau nama" autocomplete="off"></label>
   <input class="hp" name="catatan" tabindex="-1" autocomplete="off" aria-hidden="true">
   <button class="btn" type="submit">Masuk</button></form>
 
@@ -31,6 +31,7 @@
   <button class="btn" type="submit">Masuk</button></form>
 
  <p class="galat" id="galat" role="alert" hidden></p>
+ <button class="btn btn-out" type="button" id="keUmum" hidden>Masuk sebagai pengunjung</button>
  <div class="ok" id="ok" hidden aria-live="polite"><div class="ce" aria-hidden="true">&#10003;</div>
   <h2 id="okNama"></h2><p id="okTeks">Kehadiran tercatat. Silakan masuk.</p></div>
 </div></section>
