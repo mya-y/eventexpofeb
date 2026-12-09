@@ -2,7 +2,7 @@
 const CONFIG = {
  
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbzqlr0Yn-1sxVzLIeGSMh370cRMhqADIyJ1WEiIrz9g_XGvfIdPNjLJitg867RfyyUnyg/exec",
-  namaHima: "FEB UMS RAPPANG",
+  namaHima: "HIMABISDIG X GENTDA",
   tanggalAcara: "2027-01-07T08:00:00+08:00",
   tutupDaftar: "2027-01-06T23:59:00+08:00",
   // tim: null = lomba individu | { min, max } = lomba tim (jumlah anggota termasuk ketua)
@@ -28,8 +28,8 @@ const CONFIG = {
   ],
   prodi: [
     { nama: "S1 Bisnis Digital", isi: "Mini toko online, coba buat landing page, dan demo analitik media sosial." },
-    { nama: "HIMABISDIG", isi: "Bazar mini produk lokal, kelas pitching 5 menit, dan konsultasi ide usaha." },
-    { nama: "GEN TDA", isi: "Simulasi sengketa kontrak, tanya jawab legalitas usaha, dan info karier hukum." },
+    { nama: "HIMABISDIG", isi: "HIMABISDIG (Himpunan Mahasiswa Bisnis Digital) adalah organisasi kemahasiswaan yang menaungi mahasiswa Bisnis Digital, melalui seminar, pelatihan, kompetisi, dan kegiatan sosial. HIMBISDIG menjadi wadah pengembangan potensi, jiwa wirausaha, dan literasi digital, sekaligus mempererat kebersamaan antaranggota" },
+    { nama: "GEN TDA", isi: "GenTDA adalah generasi muda TDA (Tangan Di Atas), komunitas pengusaha yang terpercaya memberi lebih baik daripada meminta. Wadah mahasiswa dan anak muda untuk belajar bisnis lnagsung dari pelakunya. Tempat nyari circel yang positif, supportif dan sama-sama mau berkembang." },
   ],
   rundown: [
     ["KAMIS", "Pembukaan acara, sambutan dan lomba expo"],
