@@ -26,10 +26,11 @@ const CONFIG = {
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
   ],
+  // ig: isi username (himabisdig) atau link Instagram lengkap. Kosong = tombol Instagram tidak tampil.
   prodi: [
-    { nama: "S1 Bisnis Digital", isi: "Mini toko online, coba buat landing page, dan demo analitik media sosial." },
-    { nama: "HIMABISDIG", isi: "HIMABISDIG (Himpunan Mahasiswa Bisnis Digital) adalah organisasi kemahasiswaan yang menaungi mahasiswa Bisnis Digital, melalui seminar, pelatihan, kompetisi, dan kegiatan sosial. HIMBISDIG menjadi wadah pengembangan potensi, jiwa wirausaha, dan literasi digital, sekaligus mempererat kebersamaan antaranggota" },
-    { nama: "GEN TDA", isi: "GenTDA adalah generasi muda TDA (Tangan Di Atas), komunitas pengusaha yang terpercaya memberi lebih baik daripada meminta. Wadah mahasiswa dan anak muda untuk belajar bisnis lnagsung dari pelakunya. Tempat nyari circel yang positif, supportif dan sama-sama mau berkembang." },
+    { nama: "S1 Bisnis Digital", ig: "bisnisdigital.umsr", isi: "Mini toko online, coba buat landing page, dan demo analitik media sosial." },
+    { nama: "HIMABISDIG", ig: "himabisdig.febumsr", isi: "HIMABISDIG (Himpunan Mahasiswa Bisnis Digital) adalah organisasi kemahasiswaan yang menaungi mahasiswa Bisnis Digital, melalui seminar, pelatihan, kompetisi, dan kegiatan sosial. HIMBISDIG menjadi wadah pengembangan potensi, jiwa wirausaha, dan literasi digital, sekaligus mempererat kebersamaan antaranggota" },
+    { nama: "GEN TDA", ig: "gentda.sidrap", isi: "GenTDA adalah generasi muda TDA (Tangan Di Atas), komunitas pengusaha yang terpercaya memberi lebih baik daripada meminta. Wadah mahasiswa dan anak muda untuk belajar bisnis lnagsung dari pelakunya. Tempat nyari circel yang positif, supportif dan sama-sama mau berkembang." },
   ],
   rundown: [
     ["KAMIS", "Pembukaan acara, sambutan dan lomba expo"],
@@ -56,6 +57,8 @@ const CONFIG = {
       "Juara 1–3 menerima sertifikat fisik saat penutupan acara. Peserta lain menerima sertifikat dalam bentuk PDF yang dikirim panitia lewat WhatsApp setelah acara selesai.",
     ],
   ],
+  // Pembuat website: tampil di footer semua halaman publik. Kosong = tidak tampil.
+  developer: { nama: "Muh. Yadi Aldiansyah", ig: "ydiii_ee" },
   kontak: [
     { nama: "MUH. RIZAL (Ketua Panitia)", wa: "628524071754" },
     { nama: "Nurul Ramadhani (Sekretaris 1)", wa: "6282312723502" },

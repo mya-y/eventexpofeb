@@ -23,7 +23,8 @@ $("#listLomba").innerHTML = C.lomba
       `<a href="#daftar" data-lomba="${l.nama}"><div><h3>${l.nama}</h3><p>${fmtTim(l.tim)} · ${l.info}</p></div><span class="chip">${l.hadiah} →</span></a>`,
   )
   .join("");
-$("#listProdi").innerHTML = C.prodi.map((p) => `<article><h3>${p.nama}</h3><p>${p.isi}</p></article>`).join("");
+const igTombol = (v) => { const h = igHandle(v); return h ? `<a class="ig-link" href="https://instagram.com/${h}" target="_blank" rel="noopener">${IG_IKON}@${h}</a>` : ""; };
+$("#listProdi").innerHTML = C.prodi.map((p) => `<article><h3>${p.nama}</h3><p>${p.isi}</p>${igTombol(p.ig)}</article>`).join("");
 $("#listRundown").innerHTML = C.rundown.map((r) => `<article><h3>${r[0]}</h3><p>${r[1]}</p></article>`).join("");
 if ($("#listKontak")) $("#listKontak").innerHTML = C.kontak
   .map(
