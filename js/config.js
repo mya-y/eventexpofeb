@@ -30,7 +30,7 @@ const CONFIG = {
   prodi: [
     { nama: "S1 Bisnis Digital", ig: "bisnisdigital.umsr", isi: "Prodi bisnis digital adalah program studi yang menghasilkan lulusan yang mampu mengembangkan dan mengelola bisnis berbasis teknologi digital. Yang dimana berfokus pada pengembangan keterampilan digital dan kewirausahaan. Kalian akan mempelajari dan mempraktikan terkait cara dan bagaimana agar sebuah bisnis bisa berkembang di era digital. Di Bisnis Digital juga ada program magang ketaiwan, yang dimana saat ini ada 6 mahasiswa yang masih magang di Taiwan" },
     { nama: "HIMABISDIG", ig: "himabisdig.febumsr", isi: "HIMABISDIG (Himpunan Mahasiswa Bisnis Digital) adalah organisasi kemahasiswaan yang menaungi mahasiswa Bisnis Digital, melalui seminar, pelatihan, kompetisi, dan kegiatan sosial. HIMBISDIG menjadi wadah pengembangan potensi, jiwa wirausaha, dan literasi digital, sekaligus mempererat kebersamaan antaranggota" },
-    { nama: "GEN TDA", ig: "gentda.sidrap", isi: "GenTDA adalah generasi muda TDA (Tangan Di Atas), komunitas pengusaha yang terpercaya memberi lebih baik daripada meminta. Wadah mahasiswa dan anak muda untuk belajar bisnis langsung dari pelakunya. Tempat mencari circel yang positif, supportif dan sama-sama mau berkembang." },
+    { nama: "GEN TDA", ig: "gentda.sidrap", isi: "GenTDA adalah generasi muda TDA (Tangan Di Atas), komunitas pengusaha yang terpercaya memberi lebih baik daripada meminta. Wadah mahasiswa dan anak muda untuk belajar bisnis langsung dari pelakunya. Tempat mencari circel yang positif, supportif dan sama-sama ingin berkembang." },
   ],
   rundown: [
     ["KAMIS", "Pembukaan acara, sambutan dan lomba expo"],
