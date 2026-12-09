@@ -1,4 +1,0 @@
-[[headers]]
-    for ="/*"
-    [headers.values]
-        Content-Security-policy = "script-src 'self' https:;"

@@ -30,7 +30,7 @@ const CONFIG = {
   prodi: [
     { nama: "S1 Bisnis Digital", ig: "bisnisdigital.umsr", isi: "Mini toko online, coba buat landing page, dan demo analitik media sosial." },
     { nama: "HIMABISDIG", ig: "himabisdig.febumsr", isi: "HIMABISDIG (Himpunan Mahasiswa Bisnis Digital) adalah organisasi kemahasiswaan yang menaungi mahasiswa Bisnis Digital, melalui seminar, pelatihan, kompetisi, dan kegiatan sosial. HIMBISDIG menjadi wadah pengembangan potensi, jiwa wirausaha, dan literasi digital, sekaligus mempererat kebersamaan antaranggota" },
-    { nama: "GEN TDA", ig: "gentda.sidrap", isi: "GenTDA adalah generasi muda TDA (Tangan Di Atas), komunitas pengusaha yang terpercaya memberi lebih baik daripada meminta. Wadah mahasiswa dan anak muda untuk belajar bisnis lnagsung dari pelakunya. Tempat nyari circel yang positif, supportif dan sama-sama mau berkembang." },
+    { nama: "GEN TDA", ig: "gentda.sidrap", isi: "GenTDA adalah generasi muda TDA (Tangan Di Atas), komunitas pengusaha yang terpercaya memberi lebih baik daripada meminta. Wadah mahasiswa dan anak muda untuk belajar bisnis langsung dari pelakunya. Tempat nyari circel yang positif, supportif dan sama-sama mau berkembang." },
   ],
   rundown: [
     ["KAMIS", "Pembukaan acara, sambutan dan lomba expo"],
