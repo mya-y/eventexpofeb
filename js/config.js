@@ -28,7 +28,7 @@ const CONFIG = {
   ],
   // ig: isi username (himabisdig) atau link Instagram lengkap. Kosong = tombol Instagram tidak tampil.
   prodi: [
-    { nama: "S1 Bisnis Digital", ig: "bisnisdigital.umsr", isi: "Mini toko online, coba buat landing page, dan demo analitik media sosial." },
+    { nama: "S1 Bisnis Digital", ig: "Prodi Bisnis Digital adalah program studi yang menghasilkan lulusan yang mampu mengembangkan dan mengelola bisnis berbasis digital. Mempelajari berbagai teknologi seperti AI, sosmed dan lainnya untuk membangun sebuah bisnis yang berbasis digital. di prodi ini juga utamanya di UMS Rappang, memiliki sebuah program yaitu, program magang ketaiwan selama 1 tahun. dan saat ini ada 6 mahasiswa bisnis digital yang sedang magang saat ini" },
     { nama: "HIMABISDIG", ig: "himabisdig.febumsr", isi: "HIMABISDIG (Himpunan Mahasiswa Bisnis Digital) adalah organisasi kemahasiswaan yang menaungi mahasiswa Bisnis Digital, melalui seminar, pelatihan, kompetisi, dan kegiatan sosial. HIMBISDIG menjadi wadah pengembangan potensi, jiwa wirausaha, dan literasi digital, sekaligus mempererat kebersamaan antaranggota" },
     { nama: "GEN TDA", ig: "gentda.sidrap", isi: "GenTDA adalah generasi muda TDA (Tangan Di Atas), komunitas pengusaha yang terpercaya memberi lebih baik daripada meminta. Wadah mahasiswa dan anak muda untuk belajar bisnis langsung dari pelakunya. Tempat nyari circel yang positif, supportif dan sama-sama mau berkembang." },
   ],
