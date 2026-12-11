@@ -1,7 +1,6 @@
 // ===== PENGATURAN: ubah di sini saja =====
 const CONFIG = {
   SCRIPT_URL: "https://script.google.com/macros/s/AKfycbxPeBz1Qds4I9U9M3tZGdp0CX2nmZ4wp3R_RpA0hEse_jfKrruQV1Mr-animySSqOc3/exec",          // isi dengan URL Web App Google Apps Script (lihat README). Kosong = mode demo.
-  WA_PANITIA: "6285641826833" // nomor narahubung, format 62xxxxxxxxxx
 };
 
 // Data contoh untuk mode demo. Saat SCRIPT_URL terisi, data dibaca dari Google Sheets.

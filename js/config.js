@@ -9,19 +9,19 @@ const CONFIG = {
   lomba: [
     {
       nama: "Digital Poster Competition",
-      tim: { min: 3, max: 3 },
+      tim: { min: 2, max: 2 },
       info: "Poster digital salah satu tenant/produk yang ditentukan panitia",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
     {
       nama: "Digital Content Creation Competition",
-      tim: { min: 2, max: 3 },
-      info: "1 video pendek vertikal format reels/tiktik",
+      tim: { min: 2, max: 2 },
+      info: "1 video pendek vertikal format reels/tiktok",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
     {
       nama: "Digital Business Idea Competition",
-      tim: { min: 2, max: 3 },
+      tim: { min: 2, max: 2 },
       info: "Dokumen ringkas/pitch deck ide bisnis berbasis teknologi atau kanal digital",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
@@ -54,15 +54,15 @@ const CONFIG = {
     ],
     [
       "Kapan sertifikat diterima?",
-      "Juara 1–3 menerima sertifikat fisik saat penutupan acara. Peserta lain menerima sertifikat dalam bentuk PDF yang dikirim panitia lewat WhatsApp setelah acara selesai.",
+      "Juara 1–3 dan juara umum menerima sertifikat fisik saat penutupan acara",
     ],
   ],
   // Pembuat website: tampil di footer semua halaman publik. Kosong = tidak tampil.
   developer: { nama: "Muh. Yadi Aldiansyah", ig: "ydiii_ee" },
   kontak: [
     { nama: "MUH. RIZAL (Ketua Panitia)", wa: "628524071754" },
-    { nama: "Nurul Ramadhani (Sekretaris 1)", wa: "6282312723502" },
-    { nama: "Amaliah Ramadhani (Sekretaris 2)", wa: "6285295398482" },
+    { nama: "Almira (kontak untuk peserta)", wa: "082343263790" },
+    { nama: "Azizah (kontak untuk tenant UMKM)", wa: "089685143464" },
   ],
   kolom: ["ID", "Waktu", "Lomba", "Sekolah", "Nama peserta", "Kelas", "Anggota tim", "WhatsApp peserta", "Pembina", "WhatsApp pembina", "Dikonfirmasi"],
   sampel: [

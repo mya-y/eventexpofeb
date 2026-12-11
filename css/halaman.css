@@ -38,6 +38,7 @@
 /* Keterangan pembayaran tenant */
 .info-bayar{padding:14px 16px;font-size:14px;line-height:1.55;background:#fff3c4;border:2px solid var(--ink);border-radius:14px}
 .info-bayar a{font-weight:700}
+.info-bayar p{margin:0 0 8px}.info-bayar p:last-child{margin:0;font-weight:700}
 .ok .btn{margin-top:6px}
 
 /* QR */
