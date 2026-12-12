@@ -20,3 +20,5 @@
   .qr-bar .btn{width:100%;text-align:center}
 }
 @media print{.qr-view{position:static;padding:0}.qr-view .noprint,.adm .wrap{display:none}}
+/* Daftar hadir dan tenant: tinggi dibatasi, digulir di dalam kotak */
+#hdList,#tnList{max-height:320px;overflow-y:auto;overflow-wrap:anywhere}
