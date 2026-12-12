@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/halaman.css">
 <link rel="stylesheet" href="css/tema-lime.css">
 <link rel="stylesheet" href="css/ig.css">
 </head>
@@ -26,7 +27,7 @@
 <section class="hero">
   <div class="wrap hero-grid">
     <div>
-      <p class="kicker">Untuk siswa SMA/SMK se-Ajatappareng</p>
+      <p class="kicker">Untuk siswa kelas XII SMA/SMK se-Ajatappareng</p>
       <h1><span>DIGITEK EXPO</span><span>& COMPETITION 2027</span><span class="o">PROJEK KULIAH</span></h1>
       <p class="lead">Satu hari untuk adu ide lewat lomba, keliling stan UMKM, dan kenali kampus sebelum lulus sekolah.</p>
       <div class="cta"><a class="btn" href="#daftar">Daftarkan tim sekolahmu</a><a class="btn btn-ghost" href="#lomba">Lihat lomba</a></div>
@@ -40,7 +41,7 @@
   </div>
 </section>
 
-<div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div>Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Se-Ajatappareng ✦ Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Sidrap ✦ Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Se-Ajatappareng ✦ Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Se-Ajatappareng ✦ Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Sidrap ✦ </div></div></div>
+<div class="marquee-wrap"><div class="marquee" aria-hidden="true"><div>Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Se-Ajatappareng ✦ Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Se-Ajatappareng ✦ Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Se-Ajatappareng ✦ Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Se-Ajatappareng ✦ Lomba ✦ Expo UMKM ✦ Talkshow alumni ✦ Gratis ✦ SMA/SMK Se-Ajatappareng ✦ </div></div></div>
 
 <section id="lomba" class="blok">
   <div class="wrap">
@@ -78,14 +79,14 @@
 <section id="daftar" class="blok kuning">
   <div class="wrap narrow">
     <h2>Daftar tim</h2>
-    <p class="sub" id="stDaftar">Semua kolom wajib diisi. Konfirmasi dikirim lewat WhatsApp.</p>
+    <p class="sub" id="stDaftar">Khusus siswa kelas XII. Satu sekolah hanya boleh mendaftarkan satu peserta atau tim per lomba. Semua kolom wajib diisi. Konfirmasi dikirim lewat WhatsApp.</p>
 
     <div class="form-wrap" id="formWrap">
       <form id="form" novalidate>
         <label>Kategori lomba<select name="lomba" id="selLomba" required></select></label>
         <div class="dua">
           <label><span id="lblNama">Nama lengkap peserta</span><input name="nama" required autocomplete="name"></label>
-          <label>Kelas<select name="kelas" required><option value="">Pilih kelas</option><option>X</option><option>XI</option><option>XII</option></select></label>
+          <label>Kelas<select name="kelas" required><option>XII</option></select></label>
         </div>
         <div class="dua">
           <label>Asal daerah<select name="daerah" id="selDaerah" required></select></label>
@@ -101,8 +102,16 @@
           <label>Nomor WhatsApp pembina<input name="wapembina" type="tel" required inputmode="tel" placeholder="08xxxxxxxxxx"></label>
         </div>
         <input name="catatan" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px">
+        <p class="galat" id="galatDaftar" role="alert" hidden></p>
         <button class="btn" id="kirim" type="submit">Kirim pendaftaran</button>
       </form>
+
+      <div class="ok" id="okDaftar" hidden aria-live="polite">
+        <div class="ce" aria-hidden="true">&#10003;</div>
+        <h2>Pendaftaran terkirim</h2>
+        <p>Terima kasih! Panitia akan menghubungi lewat WhatsApp untuk konfirmasi. Mohon tunggu dan pastikan nomor WhatsApp yang kamu isi aktif.</p>
+        <a class="btn btn-out" href="kontak.html">Hubungi panitia</a>
+      </div>
 
       <div class="tutup-box" id="tutupBox" hidden>
         <div>

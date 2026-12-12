@@ -5,6 +5,31 @@ const toast = (t) => {
   el.classList.add("show");
   setTimeout(() => el.classList.remove("show"), 3500);
 };
+// Popup di tengah layar dengan tombol "Mengerti" dan kontak panitia khusus peserta
+const popup = (judul, pesan) => {
+  let d = $("#popup");
+  if (!d) {
+    d = document.createElement("dialog");
+    d.id = "popup";
+    d.className = "popup";
+    d.setAttribute("aria-labelledby", "popupJudul");
+    d.innerHTML = '<h3 id="popupJudul"></h3><p id="popupPesan"></p><p class="popup-tanya">Ada yang ingin ditanyakan? Hubungi panitia khusus peserta.</p><form method="dialog"><button class="btn">Mengerti</button></form><a class="btn btn-out" id="popupWa" target="_blank" rel="noopener">Chat panitia peserta</a>';
+    document.body.append(d);
+  }
+  const k = CONFIG.kontak.find((x) => /peserta/i.test(x.nama));
+  $("#popupWa").hidden = !k;
+  if (k) $("#popupWa").href = "https://wa.me/" + k.wa.replace(/^0/, "62");
+  $("#popupJudul").textContent = judul;
+  $("#popupPesan").textContent = pesan;
+  d.showModal();
+};
+// Pesan galat di dekat tombol kirim, supaya tidak terlewat seperti toast kecil
+const galatForm = (t) => {
+  const g = $("#galatDaftar");
+  g.textContent = t;
+  g.hidden = false;
+  popup("Pendaftaran belum terkirim", t);
+};
 const C = CONFIG;
 const fmtTim = (t) => (t ? (t.min === t.max ? `Tim ${t.min} orang` : `Tim ${t.min}–${t.max} orang`) : "Individu");
 const cariLomba = () => C.lomba.find((l) => l.nama === $("#selLomba").value);
@@ -86,11 +111,26 @@ setInterval(tick, 1000);
 const kunciForm = (tutup) => {
   $("#formWrap").classList.toggle("tertutup", tutup);
   $("#tutupBox").hidden = !tutup;
+  const lewat = new Date() > new Date(C.tutupDaftar);
+  const judul = lewat ? "Pendaftaran Sudah Ditutup" : "Pendaftaran Belum Dibuka";
+  const k = C.kontak.find((x) => /peserta/i.test(x.nama));
+  $("#tutupBox h3").textContent = judul;
+  $("#tutupBox p").textContent = "Ada pertanyaan? Hubungi panitia khusus peserta.";
+  if (k && !$("#tutupWa")) $("#tutupBox > div").insertAdjacentHTML("beforeend", `<a class="btn" id="tutupWa" target="_blank" rel="noopener" href="https://wa.me/${k.wa.replace(/^0/, "62")}">Chat panitia peserta</a>`);
   $("#form").querySelectorAll("input,select,textarea,button").forEach((el) => (el.disabled = tutup));
   $("#stDaftar").textContent = tutup
-    ? "Pendaftaran Belum Dibuka. Hubungi panitia jika ada kendala."
-    : "Semua kolom wajib diisi. Konfirmasi dikirim lewat WhatsApp.";
+    ? `${judul}. Hubungi panitia khusus peserta jika ada kendala.`
+    : "Khusus siswa kelas XII. Satu sekolah hanya boleh mendaftarkan satu peserta atau tim per lomba. Semua kolom wajib diisi. Konfirmasi dikirim lewat WhatsApp.";
 };
+// Info batas pendaftaran, mengikuti tutupDaftar di config.js
+const batasTeks = new Date(C.tutupDaftar).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Makassar" });
+const barisBatas = document.querySelector(".tiket dl");
+if (barisBatas) {
+  const [dt, dd] = [barisBatas.querySelector("dt:last-of-type"), barisBatas.querySelector("dd:last-of-type")];
+  dt.textContent = "Batas daftar";
+  dd.textContent = batasTeks;
+}
+$("#stDaftar").textContent += ` Pendaftaran ditutup ${batasTeks} pukul 23.59 WITA.`;
 if (C.demo) {
   if (new Date() > new Date(C.tutupDaftar)) kunciForm(true);
 } else {
@@ -104,12 +144,13 @@ const noHpOk = (v) => /^(\+62|62|0)8\d{8,11}$/.test(v.replace(/[\s-]/g, ""));
 $("#form").addEventListener("submit", async (e) => {
   e.preventDefault();
   const f = e.target;
+  $("#galatDaftar").hidden = true;
   if (!f.checkValidity()) {
     f.reportValidity();
     return;
   }
   if (!noHpOk(f.elements.wa.value) || !noHpOk(f.elements.wapembina.value)) {
-    toast("Nomor WhatsApp peserta dan pembina harus benar.");
+    galatForm("Nomor WhatsApp peserta dan pembina harus benar.");
     return;
   }
   const t = (cariLomba() || {}).tim;
@@ -119,7 +160,7 @@ $("#form").addEventListener("submit", async (e) => {
       .map((x) => x.trim())
       .filter(Boolean).length;
     if (n < t.min - 1 || n > t.max - 1) {
-      toast(`Isi ${t.min - 1}${t.max > t.min ? "–" + (t.max - 1) : ""} nama anggota, pisahkan dengan koma.`);
+      galatForm(`Isi ${t.min - 1}${t.max > t.min ? "–" + (t.max - 1) : ""} nama anggota, pisahkan dengan koma.`);
       return;
     }
   }
@@ -141,19 +182,40 @@ $("#form").addEventListener("submit", async (e) => {
       const j = await r.json();
       if (!j.ok) throw new Error(j.error);
     }
+    simpanSekolah(data);
     f.reset();
     gantiLomba();
     ubahDaerah();
-    toast(
-      C.demo
-        ? "Terkirim (mode demo). Lihat di panel panitia."
-        : "Pendaftaran terkirim. Tunggu konfirmasi lewat WhatsApp.",
-    );
+    // Layar sukses yang jelas (menggantikan toast kecil yang mudah terlewat)
+    f.hidden = true;
+    $("#okDaftar").hidden = false;
+    $("#okDaftar").scrollIntoView({ block: "center" });
+    popup("Pendaftaran terkirim", "Panitia akan menghubungi lewat WhatsApp untuk konfirmasi. Pastikan nomor yang kamu isi aktif.");
     } catch (err) {
-    toast(err.message && err.message !== "Failed to fetch" ? err.message : "Gagal mengirim. Periksa koneksi lalu coba lagi.");
+    galatForm(err.message && err.message !== "Failed to fetch" ? err.message : "Gagal mengirim. Periksa koneksi lalu coba lagi.");
     }
   btn.disabled = false;
   btn.textContent = "Kirim pendaftaran";
+});
+
+// Daftar lomba lain: hanya daerah dan sekolah yang diisi otomatis
+let sekolahTerakhir = {};
+const simpanSekolah = (d) => (sekolahTerakhir = d);
+const lagi = document.createElement("button");
+lagi.type = "button";
+lagi.className = "btn";
+lagi.textContent = "Daftarkan lomba lain";
+$("#okDaftar a").before(lagi);
+lagi.addEventListener("click", () => {
+  const f = $("#form"), d = sekolahTerakhir;
+  $("#selDaerah").value = d.daerah;
+  ubahDaerah();
+  $("#selSekolah").value = d.sekolahPilih;
+  ubahSekolah();
+  f.elements.sekolahLain.value = d.sekolahLain || "";
+  $("#okDaftar").hidden = true;
+  f.hidden = false;
+  f.scrollIntoView();
 });
 
 // Menu hamburger (HP)

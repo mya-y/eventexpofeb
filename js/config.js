@@ -4,24 +4,24 @@ const CONFIG = {
   appsScriptUrl: "https://script.google.com/macros/s/AKfycbzqlr0Yn-1sxVzLIeGSMh370cRMhqADIyJ1WEiIrz9g_XGvfIdPNjLJitg867RfyyUnyg/exec",
   namaHima: "HIMABISDIG X GENTDA",
   tanggalAcara: "2027-01-07T08:00:00+08:00",
-  tutupDaftar: "2027-01-06T23:59:00+08:00",
+  tutupDaftar: "2027-01-01T23:59:00+08:00",
   // tim: null = lomba individu | { min, max } = lomba tim (jumlah anggota termasuk ketua)
   lomba: [
     {
       nama: "Digital Poster Competition",
-      tim: { min: 2, max: 2 },
+      tim: null,
       info: "Poster digital salah satu tenant/produk yang ditentukan panitia",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
     {
       nama: "Digital Content Creation Competition",
-      tim: { min: 2, max: 2 },
+      tim: { min: 2, max: 3 },
       info: "1 video pendek vertikal format reels/tiktok",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
     {
       nama: "Digital Business Idea Competition",
-      tim: { min: 2, max: 2 },
+      tim: { min: 2, max: 3 },
       info: "Dokumen ringkas/pitch deck ide bisnis berbasis teknologi atau kanal digital",
       hadiah: "Juara 1–3 + sertifikat fisik",
     },
@@ -41,12 +41,12 @@ const CONFIG = {
   faq: [
     [
       "Siapa yang boleh ikut?",
-      "Siswa kelas X–XII SMA, SMK, dan MA di Kabupaten Sidenreng Rappang. Satu sekolah boleh mengirim lebih dari satu peserta atau tim.",
+      "Khusus siswa kelas XII SMA, SMK, dan MA dari daerah yang tersedia di formulir pendaftaran. Satu sekolah hanya boleh mengirim satu peserta atau satu tim untuk setiap lomba.",
     ],
     ["Apakah ada biaya pendaftaran?", "Tidak ada. Seluruh lomba dan kunjungan expo gratis."],
     [
       "Boleh ikut lebih dari satu lomba?",
-      "Boleh, selama jadwal babak penyisihannya tidak bentrok. Daftarkan tiap lomba secara terpisah.",
+      "Satu sekolah boleh ikut ketiga lomba, tetapi pesertanya harus berbeda. Satu siswa (ketua maupun anggota) hanya boleh ikut satu lomba.",
     ],
     [
       "Apa yang harus dibawa saat hari H?",
@@ -61,8 +61,8 @@ const CONFIG = {
   developer: { nama: "Muh. Yadi Aldiansyah", ig: "ydiii_ee" },
   kontak: [
     { nama: "MUH. RIZAL (Ketua Panitia)", wa: "628524071754" },
-    { nama: "Almira (kontak untuk peserta)", wa: "082343263790" },
-    { nama: "Azizah (kontak untuk tenant UMKM)", wa: "089685143464" },
+    { nama: "Almira (kontak untuk peserta)", wa: "6282343263790" },
+    { nama: "Azizah (kontak untuk tenant UMKM)", wa: "6289685143464" },
   ],
   kolom: ["ID", "Waktu", "Lomba", "Sekolah", "Nama peserta", "Kelas", "Anggota tim", "WhatsApp peserta", "Pembina", "WhatsApp pembina", "Dikonfirmasi"],
   sampel: [
